@@ -107,21 +107,30 @@ namespace BattleZone.World
         {
             var wall=MakeMaterial(new Color(.48f,.43f,.34f));
             var roof=MakeMaterial(new Color(.12f,.15f,.18f),.1f,.35f);
+            var floor=MakeMaterial(new Color(.30f,.27f,.22f));
             for(int i=0;i<houseCount;i++)
             {
                 Vector3 p=new Vector3(Random.Range(-islandSize*.35f,islandSize*.35f),.3f,Random.Range(-islandSize*.35f,islandSize*.35f));
                 if(Mathf.Abs(p.x)<28f||Mathf.Abs(p.z)<28f) p+=new Vector3(42,0,42);
-                var house=new GameObject("House blockout "+(i+1));
-                CreateBlock("House shell",p+Vector3.up*2.5f,new Vector3(12,5,10),wall,house.transform);
+                var house=new GameObject("Enterable house blockout "+(i+1));
+                CreateBlock("Interior floor",p+Vector3.up*.15f,new Vector3(12,.3f,10),floor,house.transform);
+                CreateBlock("Back wall",p+new Vector3(0,2.8f,-4.9f),new Vector3(12,5, .25f),wall,house.transform);
+                CreateBlock("Left wall",p+new Vector3(-5.9f,2.8f,0),new Vector3(.25f,5,10),wall,house.transform);
+                CreateBlock("Right wall",p+new Vector3(5.9f,2.8f,0),new Vector3(.25f,5,10),wall,house.transform);
+                CreateBlock("Front wall left",p+new Vector3(-3.9f,2.8f,4.9f),new Vector3(4.2f,5,.25f),wall,house.transform);
+                CreateBlock("Front wall right",p+new Vector3(3.9f,2.8f,4.9f),new Vector3(4.2f,5,.25f),wall,house.transform);
+                CreateBlock("Front lintel",p+new Vector3(0,4.65f,4.9f),new Vector3(3.6f,1.3f,.25f),wall,house.transform);
                 CreateBlock("Roof",p+Vector3.up*5.5f,new Vector3(13,.8f,11),roof,house.transform);
-                var door=GameObject.CreatePrimitive(PrimitiveType.Cube);
-                door.name="Interactive door";
-                door.transform.SetParent(house.transform,false);
-                door.transform.position=p+new Vector3(0,1.3f,5.05f);
-                door.transform.localScale=new Vector3(1.8f,2.6f,.25f);
-                door.AddComponent<DoorInteractable>();
-                var scanner=door.AddComponent<BoxCollider>();
-                scanner.isTrigger=false;
+                var hinge=new GameObject("Door hinge");
+                hinge.transform.SetParent(house.transform,false);
+                hinge.transform.position=p+new Vector3(-1.7f,0,4.9f);
+                hinge.AddComponent<DoorInteractable>();
+                var panel=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                panel.name="Interactive door panel";
+                panel.transform.SetParent(hinge.transform,false);
+                panel.transform.localPosition=new Vector3(.85f,1.3f,0);
+                panel.transform.localScale=new Vector3(1.7f,2.6f,.22f);
+                panel.GetComponent<Renderer>().sharedMaterial=MakeMaterial(new Color(.22f,.12f,.07f));
             }
         }
 
