@@ -67,7 +67,7 @@ namespace BattleZone.Boot
             background.transform.SetAsFirstSibling();
             var bgRect = background.GetComponent<RectTransform>();
             bgRect.anchorMin = Vector2.zero; bgRect.anchorMax = Vector2.one; bgRect.offsetMin = Vector2.zero; bgRect.offsetMax = Vector2.zero;
-            background.GetComponent<Image>().color = new Color(.025f,.045f,.075f,1f);
+            background.GetComponent<Image>().color = new Color(.025f,.045f,.075f,.24f);
         }
 
         private Text MakeText(string name, int size, TextAnchor anchor, Vector2 position, Vector2 dimensions)
