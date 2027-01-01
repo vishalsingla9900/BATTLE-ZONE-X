@@ -1,0 +1,9 @@
+-- BATTLE-ZONE-X tables are isolated from JARVIS auth/OAuth tables.
+CREATE TABLE IF NOT EXISTS bzx_players (player_id TEXT PRIMARY KEY, guest_id TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL DEFAULT 'Guest', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, level INTEGER NOT NULL DEFAULT 1, xp INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS bzx_guest_sessions (token_hash TEXT PRIMARY KEY, player_id TEXT NOT NULL REFERENCES bzx_players(player_id) ON DELETE CASCADE, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, revoked_at INTEGER);
+CREATE INDEX IF NOT EXISTS bzx_guest_sessions_player_idx ON bzx_guest_sessions(player_id, expires_at);
+CREATE TABLE IF NOT EXISTS bzx_matches (match_id TEXT PRIMARY KEY, status TEXT NOT NULL CHECK(status IN ('waiting','active','finished','cancelled')), map_id TEXT NOT NULL DEFAULT 'island_01', max_players INTEGER NOT NULL DEFAULT 50, started_at INTEGER, ended_at INTEGER, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS bzx_match_players (match_id TEXT NOT NULL REFERENCES bzx_matches(match_id) ON DELETE CASCADE, player_id TEXT NOT NULL REFERENCES bzx_players(player_id) ON DELETE CASCADE, team_id TEXT, kills INTEGER NOT NULL DEFAULT 0, placement INTEGER, joined_at INTEGER NOT NULL, left_at INTEGER, PRIMARY KEY(match_id, player_id));
+CREATE INDEX IF NOT EXISTS bzx_match_players_player_idx ON bzx_match_players(player_id, joined_at DESC);
+CREATE TABLE IF NOT EXISTS bzx_inventory (player_id TEXT NOT NULL REFERENCES bzx_players(player_id) ON DELETE CASCADE, item_id TEXT NOT NULL, quantity INTEGER NOT NULL DEFAULT 0 CHECK(quantity >= 0), updated_at INTEGER NOT NULL, PRIMARY KEY(player_id, item_id));
+CREATE TABLE IF NOT EXISTS bzx_loadouts (player_id TEXT PRIMARY KEY REFERENCES bzx_players(player_id) ON DELETE CASCADE, loadout_json TEXT NOT NULL DEFAULT '{}', updated_at INTEGER NOT NULL);
