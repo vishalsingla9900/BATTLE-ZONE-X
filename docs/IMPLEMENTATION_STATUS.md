@@ -15,12 +15,12 @@ The attached three-page PDF remains authoritative. Check off a requirement only 
 - [ ] Jeep, sports car and motorcycle prefabs with tuned physics, steering, brake, horn and boost.
 - [ ] Lobby UI, 360-degree character preview, inventory UI and graphics settings.
 - [ ] Transport plane path, eject flow, free-fall steering, parachute deployment and landing animation.
-- [ ] Weapon firing/reload/ADS, ammo, grenades, armor/helmet/backpack, medkits and loot persistence.
+- [ ] Complete weapon catalogue, ammo economy, grenades, armor/helmet/backpack, medkits and persistent inventory integration (a basic hitscan weapon controller exists, but this full system is not complete).
 - [ ] EP gameplay rules, mini-map, alive counter, hit-direction indicator and kill feed.
-- [ ] AI bots using NavMesh cover/loot/combat behavior.
+- [ ] Advanced AI bots that loot, use cover and fight tactically (a basic NavMesh patrol/chase/attack prototype exists).
 - [ ] 3D spatial audio, footsteps, door/engine/gun/water sounds.
 - [ ] Real-time authoritative multiplayer, matchmaking, room lifecycle, reconnect handling and anti-cheat.
-- [ ] Performance profiling and Smooth/Standard/Ultra/Max Shadows presets across low/mid/high Android devices.
+- [ ] Device profiling and tuning of Smooth/Standard/Ultra/Max Shadows presets across low/mid/high Android devices (preset switching source exists; device validation remains).
 - [ ] End-to-end guest API test, automated tests, Unity compile, Android APK and device test.
 
 ## Architecture guardrails
