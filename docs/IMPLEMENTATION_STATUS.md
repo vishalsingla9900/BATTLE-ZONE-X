@@ -24,7 +24,7 @@ The attached three-page PDF remains authoritative. Check off a requirement only 
 - [ ] Advanced AI bots that loot, use cover and fight tactically (a basic NavMesh patrol/chase/attack prototype exists).
 - [ ] 3D spatial audio, footsteps, door/engine/gun/water sounds.
 - [ ] Real-time authoritative multiplayer, matchmaking, room lifecycle, reconnect handling and anti-cheat.
-- [ ] Google Sign-In: no verified Android OAuth client ID/package SHA-1 or token-verification flow is configured for BATTLE-ZONE-X, so only guest login is currently offered. Do not reuse JARVIS OAuth tokens or secrets as a shortcut.
+- [ ] Google Sign-In: the existing Google OAuth secrets and browser callback belong to the JARVIS auth Worker and create JARVIS sessions in JARVIS auth tables. No game-specific Android OAuth client/package SHA-1 or isolated BZX token-verification flow is configured, so only guest login is currently offered. Reusing the JARVIS callback would mix game and assistant identities; do not do that.
 - [ ] Device profiling and tuning of Smooth/Standard/Ultra/Max Shadows presets across low/mid/high Android devices (preset switching source exists; device validation remains).
 - [ ] End-to-end guest API test, automated tests, Unity compile, Android APK and device test.
 
