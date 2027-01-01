@@ -24,6 +24,17 @@ Original Android 3D battle-royale project. The uploaded **Free Fire Style Battle
 - `backend/`: Cloudflare Worker source and D1 schema migration.
 - `docs/`: implementation notes and acceptance checklist.
 
+## Startup sequence
+
+The current boot flow shows the BATTLE-ZONE-X splash, then an island reveal, then Guest Login, then a rotating lobby operator placeholder. The island, houses and operator are procedural blockout geometry, not finished art. Start Match currently opens a training placeholder. Guest login is wired to the Cloudflare API. Google sign-in is not enabled because a verified Android OAuth client ID, package name/SHA-1 registration and token verification flow have not been configured; do not reuse JARVIS OAuth secrets.
+
+## Open in Unity
+
+1. Install Unity 2022.3.62f1 with Android Build Support (SDK, NDK and OpenJDK).
+2. Open the `Game/` folder from Unity Hub.
+3. Allow Package Manager to resolve `Game/Packages/manifest.json`.
+4. Enter Play Mode to inspect the procedural blockout flow. An Android APK has not yet been built or device-tested.
+
 ## Backend
 Guest sessions and player profile/history endpoints are deployed separately from the JARVIS auth Worker. The game API does not read or modify JARVIS user, session, Google OAuth or token records.
 
