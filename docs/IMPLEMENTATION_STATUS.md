@@ -6,7 +6,7 @@ The attached three-page PDF remains authoritative. Check off a requirement only 
 - [x] Cloudflare D1 game-only tables: `bzx_players`, `bzx_guest_sessions`, `bzx_matches`, `bzx_match_players`, `bzx_inventory`, `bzx_loadouts`.
 - [x] Separate `battle-zone-api` Worker bound to the existing `jarvis-users` D1 database.
 - [x] Guest session creation and token hashing; player profile lookup; match-history read endpoint.
-- [x] Unity C# source for third-person locomotion, HP/EP, door animation, raycast interaction, loot pickup, vehicle physics/seat flow, safe-zone shrink/damage and parachute descent.
+- [x] Unity C# source for third-person locomotion, orbit camera, touch joystick, HP/EP, hitscan fire/reload/aim state, door animation, raycast interaction, loot pickup, vehicle physics/seat flow, safe-zone shrink/damage, parachute descent, basic NavMesh bot patrol/chase/combat prototype and graphics presets.
 
 ## Not yet verified / still required
 - [ ] Unity project generated, scene authored, Android build succeeds on target devices.
