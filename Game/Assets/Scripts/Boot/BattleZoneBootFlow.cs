@@ -99,7 +99,14 @@ namespace BattleZone.Boot
         private void Show(Screen screen)
         {
             current = screen;
-            if (worldCamera != null) worldCamera.gameObject.SetActive(screen == Screen.Island || screen == Screen.Lobby || screen == Screen.Match);
+            if (worldCamera != null)
+            {
+                bool showWorld = screen == Screen.Island || screen == Screen.Lobby || screen == Screen.Match;
+                worldCamera.gameObject.SetActive(showWorld);
+                if (screen == Screen.Island) { worldCamera.transform.position = new Vector3(0, 42, -68); worldCamera.transform.rotation = Quaternion.Euler(24, 0, 0); }
+                if (screen == Screen.Lobby) { worldCamera.transform.position = new Vector3(0, 3.4f, -8.5f); worldCamera.transform.rotation = Quaternion.Euler(8, 0, 0); }
+                if (screen == Screen.Match) { worldCamera.transform.position = new Vector3(0, 18, -28); worldCamera.transform.rotation = Quaternion.Euler(25, 0, 0); }
+            }
             if (screen == Screen.Lobby) CreateLobbyPreview();
             primary.gameObject.SetActive(false);
             guest.gameObject.SetActive(false);
