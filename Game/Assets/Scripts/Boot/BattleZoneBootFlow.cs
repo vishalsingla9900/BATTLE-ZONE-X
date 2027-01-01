@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using BattleZone.Backend;
 
 namespace BattleZone.Boot
@@ -18,6 +19,7 @@ namespace BattleZone.Boot
         private Button primary;
         private Button guest;
         private GameObject playerPreview;
+        private Camera worldCamera;
         private Screen current;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -30,6 +32,8 @@ namespace BattleZone.Boot
         private void Awake()
         {
             DontDestroyOnLoad(gameObject);
+            if (FindObjectOfType<EventSystem>() == null) new GameObject("BZX Event System", typeof(EventSystem), typeof(StandaloneInputModule));
+            CreateWorldCamera();
             BuildUi();
             StartCoroutine(Sequence());
         }
@@ -95,6 +99,8 @@ namespace BattleZone.Boot
         private void Show(Screen screen)
         {
             current = screen;
+            if (worldCamera != null) worldCamera.gameObject.SetActive(screen == Screen.Island || screen == Screen.Lobby || screen == Screen.Match);
+            if (screen == Screen.Lobby) CreateLobbyPreview();
             primary.gameObject.SetActive(false);
             guest.gameObject.SetActive(false);
             status.text = "";
@@ -131,6 +137,38 @@ namespace BattleZone.Boot
                     primary.onClick.AddListener(() => Show(Screen.Lobby));
                     break;
             }
+        }
+
+        private void CreateWorldCamera()
+        {
+            var go = new GameObject("BZX World Camera");
+            worldCamera = go.AddComponent<Camera>();
+            go.tag = "MainCamera";
+            worldCamera.clearFlags = CameraClearFlags.Skybox;
+            worldCamera.fieldOfView = 58f;
+            go.transform.position = new Vector3(0, 42, -68);
+            go.transform.rotation = Quaternion.Euler(24, 0, 0);
+        }
+
+        private void CreateLobbyPreview()
+        {
+            if (playerPreview != null) Destroy(playerPreview);
+            playerPreview = new GameObject("Operator preview placeholder");
+            playerPreview.transform.position = new Vector3(0, 1.2f, 0);
+            var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            body.name = "Operator body placeholder";
+            body.transform.SetParent(playerPreview.transform, false);
+            body.transform.localScale = new Vector3(.7f, 1.2f, .45f);
+            var head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            head.name = "Operator head placeholder";
+            head.transform.SetParent(playerPreview.transform, false);
+            head.transform.localPosition = new Vector3(0, 1.25f, 0);
+            head.transform.localScale = Vector3.one * .48f;
+            var material = new Material(Shader.Find("Standard"));
+            material.color = new Color(.10f,.28f,.38f);
+            body.GetComponent<Renderer>().sharedMaterial = material;
+            head.GetComponent<Renderer>().sharedMaterial = material;
+            playerPreview.AddComponent<BattleZone.Boot.LobbyPreviewRotator>();
         }
 
         private void StartGuestLogin()
