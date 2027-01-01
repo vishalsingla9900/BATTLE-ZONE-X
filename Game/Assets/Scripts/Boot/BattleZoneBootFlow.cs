@@ -92,7 +92,9 @@ namespace BattleZone.Boot
             var button = go.GetComponent<Button>(); button.onClick.AddListener(action);
             var labelText = MakeText(label+" Label", 25, TextAnchor.MiddleCenter, position, dimensions);
             labelText.text = label;
-            labelText.transform.SetAsLastSibling();
+            labelText.transform.SetParent(go.transform, false);
+            var labelRect = labelText.GetComponent<RectTransform>();
+            labelRect.anchorMin = Vector2.zero; labelRect.anchorMax = Vector2.one; labelRect.offsetMin = Vector2.zero; labelRect.offsetMax = Vector2.zero;
             return button;
         }
 
